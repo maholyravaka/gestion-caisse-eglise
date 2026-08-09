@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FJKM Ambodimita Betela Firaisana — Accueil</title>
+    <!-- Bootstrap CSS -->
+    <link href="Bootstrap/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Local -->
+    <link href="fontawesome-free-6.7.2-web/fontawesome-free-6.7.2-web/css/all.min.css" rel="stylesheet">
+    <style>
+        /* --- CONFIGURATION GÉNÉRALE --- */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: #0b0f19;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar modifiée en version CLAIRE */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: calc(11px + 0.4vw);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #111827 !important;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-subtitle {
+            font-size: 10px;
+            color: #b45309;
+            text-transform: none;
+            letter-spacing: 0.5px;
+            font-style: italic;
+        }
+
+        .nav-item-custom {
+            text-decoration: none;
+            color: #374151 !important;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 8px 16px !important;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .nav-item-custom:hover { 
+            color: #d97706 !important; 
+            background-color: rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-item-custom.active {
+            background-color: #facc15 !important;
+            color: #000000 !important;
+        }
+
+        /* Personnalisation Toggler Mobile pour Navbar Claire */
+        .navbar-toggler {
+            border-color: rgba(0, 0, 0, 0.2) !important;
+            padding: 4px 8px;
+        }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(17, 24, 39, 0.8)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+        }
+        .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.25) !important;
+        }
+
+        /* --- SECTION HERO (IMAGE DE FOND BIEN VISIBLE & CLAIRE) --- */
+        .hero {
+            min-height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px 20px 80px 20px;
+            background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.65)), 
+                        url('Images/FJKM.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* --- TEXTES ET ANIMATIONS --- */
+        .content-box {
+            max-width: 950px;
+            width: 100%;
+            padding: 20px;
+            z-index: 2;
+        }
+
+        .main-title {
+            font-size: calc(2.2rem + 2.5vw);
+            font-weight: 900;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            animation: fadeInScale 1s ease-out forwards;
+        }
+
+        .verse {
+            font-size: calc(1.1rem + 0.4vw);
+            font-weight: 400;
+            margin-bottom: 20px;
+            font-style: italic;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            line-height: 1.4;
+        }
+
+        .verse-ref {
+            font-weight: 700;
+            color: #fef08a; 
+            font-style: normal;
+            font-size: calc(0.95rem + 0.2vw);
+            margin-left: 10px;
+            display: inline-block;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 2px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(250, 204, 21, 0.3);
+        }
+
+        /* --- SECTION À PROPOS (AVANT-PROPOS) --- */
+        .about-section {
+            background: linear-gradient(180deg, #0b0f19 0%, #111827 50%, #0b0f19 100%);
+            padding: 120px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(250, 204, 21, 0.08) 0%, transparent 70%);
+            z-index: 0;
+            animation: pulseGlow 6s ease-in-out infinite alternate;
+        }
+
+        .about-wrapper {
+            position: relative;
+            z-index: 1;
+        }
+
+        .about-card {
+            background: rgba(17, 24, 39, 0.7);
+            border: 1px solid rgba(250, 204, 21, 0.25);
+            border-radius: 24px;
+            padding: 50px 40px;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(250, 204, 21, 0.05);
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            animation: fadeInUpSection 1s ease-out forwards;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(250, 204, 21, 0.6);
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(250, 204, 21, 0.15);
+        }
+
+        .about-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #facc15, #eab308);
+            color: #000;
+            font-weight: 800;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(250, 204, 21, 0.3);
+            animation: bounceBadge 2s ease-in-out infinite;
+        }
+
+        .about-main-title {
+            font-size: calc(1.6rem + 1vw);
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            letter-spacing: 0.5px;
+            background: linear-gradient(to right, #ffffff, #fef08a);
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-divider {
+            width: 80px;
+            height: 4px;
+            background: #facc15;
+            margin: 0 auto 35px auto;
+            border-radius: 2px;
+            box-shadow: 0 0 10px #facc15;
+        }
+
+        .institutional-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.9;
+            color: #f3f4f6;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
+            border-left: 5px solid #facc15;
+            border-right: 5px solid #facc15;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .verses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .verse-card-item {
+            background: rgba(250, 204, 21, 0.04);
+            border: 1px solid rgba(250, 204, 21, 0.2);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: left;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .verse-card-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background-color: #facc15;
+            transition: width 0.3s ease;
+        }
+
+        .verse-card-item:hover {
+            background: rgba(250, 204, 21, 0.09);
+            transform: translateY(-5px);
+            border-color: #facc15;
+            box-shadow: 0 10px 25px rgba(250, 204, 21, 0.15);
+        }
+
+        .verse-card-item:hover::before {
+            width: 8px;
+        }
+
+        .verse-card-text {
+            font-style: italic;
+            font-size: 1.05rem;
+            color: #fef08a;
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .verse-card-ref {
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- SECTION MODÈLE (NOS RESPONSABLES / LEADERS) --- */
+        .leaders-section {
+            background-color: #ffffff;
+            color: #111827;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .leaders-header-bg {
+            background-color: #8fb6c1;
+            padding: 50px 20px 120px 20px;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: -80px;
+        }
+
+        .leaders-main-title {
+            font-size: calc(2.2rem + 1vw);
+            font-weight: 800;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .leaders-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 15px;
+        }
+
+        .leader-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .leader-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+        }
+
+        .leader-img-wrapper {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 25px;
+            border: 4px solid #f8fafc;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .leader-card:hover .leader-img-wrapper {
+            transform: scale(1.05);
+        }
+
+        .leader-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .leader-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #1f2937;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+        }
+
+        .leader-role {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #8fb6c1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .leader-bio {
+            font-size: 0.95rem;
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .leader-socials {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .leader-socials a {
+            width: 36px;
+            height: 36px;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .leader-socials a:hover {
+            background-color: #8fb6c1;
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        /* --- BOUTON CENTRAL --- */
+        .btn-container {
+            margin-top: 40px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1.2s forwards;
+        }
+
+        .btn-open {
+            display: inline-block;
+            padding: 16px 40px;
+            background: linear-gradient(135deg, #facc15, #eab308); 
+            color: #000;
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 14px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(250, 204, 21, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.08) translateY(-2px);
+            background: linear-gradient(135deg, #ffffff, #fef08a);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.5);
+            color: #000;
+        }
+
+        /* --- KEYFRAMES ANIMATIONS --- */
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUpSection {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulseGlow {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+
+        @keyframes bounceBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Pied de page */
+        footer {
+            background-color: rgba(11, 15, 25, 0.95);
+            color: rgba(255, 255, 255, 0.4) !important;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Améliorations spécifiques mobile */
+        @media (max-width: 991.98px) {
+            .navbar-collapse {
+                background-color: rgba(255, 255, 255, 0.98);
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 10px;
+                border: 1px solid rgba(0, 0, 0, 0.1);
+            }
+            .nav-item-custom {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+            .about-card {
+                padding: 25px 20px;
+            }
+            .institutional-text {
+                font-size: 0.95rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light navbar-custom fixed-top">
+        <div class="container-fluid px-3 px-md-5">
+            <div class="nav-logo">
+                <span>FJKM Ambodimita Betela Firaisana</span>
+                <span class="nav-subtitle">"Mahefa be mandrakariva amin'ny asan'ny Tompo — I Kor 15 : 58b"</span>
+            </div>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <div class="navbar-nav gap-1 mt-2 mt-lg-0">
+                    <a href="accueil.html" class="nav-item-custom active">Accueil</a>
+                    <a href="caisse.html" class="nav-item-custom">Caisse</a>
+                    <a href="tetibola.html" class="nav-item-custom">Prévision budgétaire</a>
+                    <a href="se_connecter.html" class="nav-item-custom">Se connecter</a>
+                    <a href="#" onclick="logout(); return false;" class="nav-item-custom">Se déconnecter</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="content-box">
+            <h1 class="main-title">FJKM Ambodimita<br>Betela Firaisana</h1>
+            
+            <p class="verse">
+                "Mahefa be mandrakariva amin'ny asan'ny Tompo" 
+                <span class="verse-ref">I Kor 15 : 58b</span>
+            </p>
+            
+            <p class="verse">
+                "Aoka isika hifampandinika hampandroso ny fitiavana sy ny asa tsara" 
+                <span class="verse-ref">Heb 10 : 24</span>
+            </p>
+
+            <div class="btn-container">
+                <a href="caisse.html" class="btn-open">Ouvrir le journal de la caisse</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3 COLONNES -->
+    <section style="background-color: #ffffff; padding: 80px 0; color: #111827;">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 style="font-size: calc(1.5rem + 1vw); font-weight: 700; color: #111827; margin-bottom: 0; max-width: 800px; margin-left: auto; margin-right: auto; line-height: 1.3;">
+                    Nous prenons de petites mesures pour rendre la Terre meilleure
+                </h2>
+            </div>
+
+            <div class="row g-4 justify-content-center">
+                <!-- Colonne 1 -->
+                <div class="col-md-4 text-center">
+                    <div style="position: relative; margin-bottom: 25px; display: inline-block; width: 100%; max-width: 350px;">
+                        <img src="Images/paradis.jpg" alt="Lieu de paradis" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="background-color: #7b9ea8; color: #ffffff; padding: 15px 10px; position: absolute; bottom: -20px; left: 15px; right: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                            <h5 style="font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px;">Lieu de paradis</h5>
+                            <span style="font-size: 0.75rem; opacity: 0.9;">Temps d'accueil</span>
+                        </div>
+                    </div>
+                    <div style="padding-top: 25px;">
+                        <p style="color: #4b5563; font-size: 0.85rem; line-height: 1.6; margin-bottom: 20px; padding: 0 15px;">
+                            Sample text. Click to select the text box. Click again or double click to start editing the text.
+                        </p>
+                        <a href="#" style="color: #111827; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; border-bottom: 1px solid #111827; padding-bottom: 2px;">Apprendre encore plus</a>
+                    </div>
+                </div>
+
+                <!-- Colonne 2 -->
+                <div class="col-md-4 text-center">
+                    <div style="position: relative; margin-bottom: 25px; display: inline-block; width: 100%; max-width: 350px;">
+                        <img src="Images/etude.jpg" alt="Bible d'étude" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="background-color: #7b9ea8; color: #ffffff; padding: 15px 10px; position: absolute; bottom: -20px; left: 15px; right: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                            <h5 style="font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px;">Bible d'étude</h5>
+                            <span style="font-size: 0.75rem; opacity: 0.9;">Temps d'accueil</span>
+                        </div>
+                    </div>
+                    <div style="padding-top: 25px;">
+                        <p style="color: #4b5563; font-size: 0.85rem; line-height: 1.6; margin-bottom: 20px; padding: 0 15px;">
+                            Sample text. Click to select the text box. Click again or double click to start editing the text.
+                        </p>
+                        <a href="#" style="color: #111827; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; border-bottom: 1px solid #111827; padding-bottom: 2px;">Apprendre encore plus</a>
+                    </div>
+                </div>
+
+                <!-- Colonne 3 -->
+                <div class="col-md-4 text-center">
+                    <div style="position: relative; margin-bottom: 25px; display: inline-block; width: 100%; max-width: 350px;">
+                        <img src="Images/enfant.jpg" alt="Ministère des enfants" style="width: 100%; height: 250px; object-fit: cover; display: block;">
+                        <div style="background-color: #7b9ea8; color: #ffffff; padding: 15px 10px; position: absolute; bottom: -20px; left: 15px; right: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                            <h5 style="font-size: 0.85rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px;">Ministère des enfants</h5>
+                            <span style="font-size: 0.75rem; opacity: 0.9;">Temps d'accueil</span>
+                        </div>
+                    </div>
+                    <div style="padding-top: 25px;">
+                        <p style="color: #4b5563; font-size: 0.85rem; line-height: 1.6; margin-bottom: 20px; padding: 0 15px;">
+                            Sample text. Click to select the text box. Click again or double click to start editing the text.
+                        </p>
+                        <a href="#" style="color: #111827; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; border-bottom: 1px solid #111827; padding-bottom: 2px;">Apprendre encore plus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 1 : VIVEZ L'AMOUR (CORRIGÉ & CALÉ EXACTEMENT) -->
+    <section style="background-color: #7b9ea8; padding: 120px 0; position: relative;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-9 position-relative" style="max-width: 850px;">
+                    
+                    
+
+                    <!-- Conteneur global de la carte -->
+                    <div class="row g-0 align-items-start">
+                        
+                        <!-- Image à gauche -->
+                        <div class="col-lg-7" style="z-index: 2;">
+                            <img src="Images/image3.jpg" alt="Vivez l'amour" style="width: 100%; height: 380px; object-fit: cover; box-shadow: 0 10px 25px rgba(0,0,0,0.15); display: block;">
+                        </div>
+                        
+                        <!-- Boîte blanche à droite (avec une marge négative pour chevaucher l'image) -->
+                        <div class="col-lg-6" style="margin-left: -70px; margin-top: 140px; z-index: 10;">
+                            <div style="background-color: #ffffff; padding: 40px 35px; box-shadow: 0 15px 35px rgba(0,0,0,0.15); color: #111827;">
+                                <h3 style="font-size: 1.6rem; font-weight: 800; line-height: 1.25; margin-bottom: 15px; color: #111827;">
+                                    Vivez l'amour. La grâce. Dieu.
+                                </h3>
+                                <p style="color: #4b5563; font-size: 0.85rem; line-height: 1.6; margin-bottom: 25px;">
+                                    Lorem ipsum, dolor sit amet consectetur adipisicing elit. Magni doloremque molestiae, ullam, ut ratione consectetur quas blanditiis vitae mollitia recusandae alias sapiente nulla animi dolor! Autem ad esse est cum.
+                                </p>
+                                <a href="#" style="display: inline-block; background-color: #7b9ea8; color: #ffffff; padding: 12px 25px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                                    Apprendre encore plus
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2 : RENCONTRES HEBDOMADAIRES (FOND BLANC, IMAGE + TEXTE À GAUCHE, GROS TITRE + CERCLE BLEU EN BAS À DROITE) -->
+    <section style="background-color: #ffffff; padding: 100px 0; position: relative;">
+        <div class="container">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-lg-10">
+                    <div class="row align-items-center">
+                        
+                        <!-- Colonne de gauche : Image, description et bouton (comme sur la dernière image) -->
+                        <div class="col-lg-6 mb-4 mb-lg-0">
+                            <div style="margin-bottom: 25px;">
+                                <img src="Images/image5.jpg" alt="Communauté biblique" style="width: 100%; height: 260px; object-fit: cover; display: block; margin-bottom: 20px;">
+                                <p style="color: #4b5563; font-size: 0.9rem; line-height: 1.6; margin-bottom: 25px;">
+                                    Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Sed faucibus turpis in eu mi bibendum neque. Arcu dictum varius duis at consectetur lorem donec massa. Tempus imperdiet nulla malesuada pellentesque.
+                                </p>
+                                <a href="#" style="display: inline-block; background-color: #7b9ea8; color: #ffffff; padding: 12px 25px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; text-decoration: none;">
+                                    Apprendre encore plus
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Colonne de droite : Grand titre et cercle bleu en bas -->
+                        <div class="col-lg-6 ps-lg-5">
+                            <div style="display: flex; flex-direction: column; justify-content: space-between; height: 100%;">
+                                <h2 style="font-size: 2rem; font-weight: 800; line-height: 1.25; color: #111827; margin-bottom: 40px;">
+                                    Rencontres hebdomadaires de 8 à 10 personnes pour se connecter dans une communauté biblique.
+                                </h2>
+                                <!-- Cercle bleu en bas à droite -->
+                                <div style="width: 100px; height: 100px; background-color: #7b9ea8; border-radius: 50%;"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION MODÈLE (NOS RESPONSABLES) -->
+    <section class="leaders-section">
+        <div class="leaders-header-bg">
+            <h2 class="leaders-main-title">Nos Responsables</h2>
+        </div>
+        
+        <div class="leaders-container">
+            <!-- Responsable 1 -->
+            <div class="leader-card">
+                <div class="leader-img-wrapper">
+                    <img src="Images/res1.jpg" alt="Adam Jonson">
+                </div>
+                <h3 class="leader-name">Maholy Ravaka</h3>
+                <span class="leader-role">Bénévole</span>
+                <p class="leader-bio">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Harum soluta voluptas molestiae ad in debitis quia. Saepe possimus excepturi id iure ut nemo dolorum, deleniti, voluptatem commodi ullam unde laboriosam?</p>
+                <div class="leader-socials">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Responsable 2 -->
+            <div class="leader-card">
+                <div class="leader-img-wrapper">
+                    <img src="Images/res2.jpg" alt="Bob Greenfield">
+                </div>
+                <h3 class="leader-name">Maholy Ravaka</h3>
+                <span class="leader-role">Bénévole</span>
+                <p class="leader-bio">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Harum soluta voluptas molestiae ad in debitis quia. Saepe possimus excepturi id iure ut nemo dolorum, deleniti, voluptatem commodi ullam unde laboriosam?</p>
+                <div class="leader-socials">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+
+            <!-- Responsable 3 -->
+            <div class="leader-card">
+                <div class="leader-img-wrapper">
+                    <img src="Images/res3.jpg" alt="Bob Hudson">
+                </div>
+                <h3 class="leader-name">Maholy Ravaka</h3>
+                <span class="leader-role">Bénévole</span>
+                <p class="leader-bio">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Harum soluta voluptas molestiae ad in debitis quia. Saepe possimus excepturi id iure ut nemo dolorum, deleniti, voluptatem commodi ullam unde laboriosam?</p>
+                <div class="leader-socials">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION NOUS CONTACTER -->
+    <section id="contact" style="background-color: #ffffff; padding: 100px 0; color: #1f2937;">
+        <div class="container">
+            
+            <div class="text-center mb-5">
+                <h2 style="font-size: calc(1.8rem + 1vw); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: #111827; margin-bottom: 15px;">
+                    Nous Contacter
+                </h2>
+                <div style="width: 50px; height: 3px; background-color: #dc2626; margin: 0 auto 20px auto;"></div>
+                <p style="color: #4b5563; max-width: 650px; margin: 0 auto; font-size: 0.95rem; line-height: 1.6;">
+                   Lorem ipsum dolor sit amet consectetur adipisicing elit. Et ipsam nam natus maiores tempore est magni, repudiandae numquam asperiores necessitatibus. Molestias animi ipsam dolorem perspiciatis voluptates dignissimos cupiditate mollitia! Ducimus!.
+                </p>
+            </div>
+
+            <div class="row g-0 shadow-lg" style="border-radius: 12px; overflow: hidden;">
+                
+                <!-- Colonne de gauche : Boîte sombre -->
+                <div class="col-lg-6 p-4 p-md-5 d-flex flex-column justify-content-between" style="background-color: #1a1e24; color: #ffffff;">
+                    <div class="row g-4 mb-4">
+                        
+                        <!-- ADRESSE -->
+                        <div class="col-md-6 text-center text-md-start">
+                            <div style="width: 60px; height: 60px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; color: #ffffff; font-size: 1.2rem;">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <h5 style="font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 10px;">
+                                Adresse:
+                            </h5>
+                            <p style="color: #9ca3af; font-size: 0.9rem; line-height: 1.5; margin-bottom: 0;">
+                                Ambodimita Betela Firaisana,<br>Antananarivo, Madagascar
+                            </p>
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="col-md-6 text-center text-md-start">
+                            <div style="width: 60px; height: 60px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; color: #ffffff; font-size: 1.2rem;">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <h5 style="font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 10px;">
+                                Email:
+                            </h5>
+                            <p style="color: #9ca3af; font-size: 0.9rem; line-height: 1.5; margin-bottom: 0;">
+                                <a href="mailto:bonjour@entreprise.com" style="color: #9ca3af; text-decoration: underline;">fjkmambodimita@gmail.com</a><br>
+                                <a href="mailto:support@company.com" style="color: #9ca3af; text-decoration: underline;"></a>
+                            </p>
+                        </div>
+
+                        <!-- APPELEZ NOUS -->
+                        <div class="col-md-6 text-center text-md-start pt-4">
+                            <div style="width: 60px; height: 60px; border: 2px solid rgba(255,255,255,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto; color: #ffffff; font-size: 1.2rem;">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <h5 style="font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 10px;">
+                                Appelez nous:
+                            </h5>
+                            <p style="color: #9ca3af; font-size: 0.9rem; line-height: 1.5; margin-bottom: 0;">
+                                +261 34 30 060 80<br>
+                                +261 33 00 000 00
+                            </p>
+                        </div>
+
+                        <!-- NOUS CONTACTER (Description + Réseaux) -->
+                        <div class="col-md-6 text-center text-md-start pt-4">
+                            <h5 style="font-size: 0.85rem; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #ffffff; margin-bottom: 10px;">
+                                Nous Contacter
+                            </h5>
+                            <p style="color: #9ca3af; font-size: 0.85rem; line-height: 1.5; margin-bottom: 15px;">
+                                Contactez-nous pour une citation. Aide ou pour rejoindre l'équipe.
+                            </p>
+                            <div class="d-flex justify-content-center justify-content-md-start gap-3">
+                                <a href="#" style="color: #ffffff; font-size: 1rem; text-decoration: none;"><i class="fab fa-facebook-f"></i></a>
+                                <a href="#" style="color: #ffffff; font-size: 1rem; text-decoration: none;"><i class="fab fa-twitter"></i></a>
+                                <a href="#" style="color: #ffffff; font-size: 1rem; text-decoration: none;"><i class="fab fa-instagram"></i></a>
+                                <a href="#" style="color: #ffffff; font-size: 1rem; text-decoration: none;"><i class="fab fa-pinterest-p"></i></a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Colonne de droite : Carte Google Maps -->
+                <div class="col-lg-6" style="min-height: 450px;">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d15101.410800028912!2d47.4836519056056!3d-18.871428085568148!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sfjkm%20ambodimita%20betela%20firaisana!5e0!3m2!1sfr!2smg!4v1786126501250!5m2!1sfr!2smg" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0; min-height: 100%; display: block;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background-color: #070a12; color: #9ca3af; padding: 60px 0 30px 0; border-top: 1px solid rgba(255, 255, 255, 0.08);">
+        <div class="container">
+            <div class="row g-4 mb-5">
+                
+                <!-- Colonne 1 -->
+                <div class="col-lg-4 col-md-6">
+                    <h5 style="color: #ffffff; font-weight: 800; font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                        FJKM Ambodimita Betela
+                    </h5>
+                    <p style="font-size: 0.9rem; line-height: 1.6; margin-bottom: 15px;">
+                        Une communauté chrétienne engagée dans la louange, l'partage de la parole et l'entraide fraternelle selon l'esprit de l'Évangile.
+                    </p>
+                    <p style="font-style: italic; color: #fef08a; font-size: 0.85rem;">
+                        "Mahefa be mandrakariva amin'ny asan'ny Tompo" — I Kor 15:58
+                    </p>
+                </div>
+
+                <!-- Colonne 2 -->
+                <div class="col-lg-2 col-md-6">
+                    <h5 style="color: #ffffff; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                        Navigation
+                    </h5>
+                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 2.2;">
+                        <li><a href="accueil.html" style="color: #9ca3af; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#facc15'" onmouseout="this.style.color='#9ca3af'">Accueil</a></li>
+                        <li><a href="#apropos" style="color: #9ca3af; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#facc15'" onmouseout="this.style.color='#9ca3af'">À propos</a></li>
+                        <li><a href="caisse.html" style="color: #9ca3af; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#facc15'" onmouseout="this.style.color='#9ca3af'">Journal de Caisse</a></li>
+                        <li><a href="tetibola.html" style="color: #9ca3af; text-decoration: none; transition: 0.2s;" onmouseover="this.style.color='#facc15'" onmouseout="this.style.color='#9ca3af'">Prévision Budgétaire</a></li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 style="color: #ffffff; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                        Nos Horaires
+                    </h5>
+                    <ul style="list-style: none; padding: 0; margin: 0; font-size: 0.9rem; line-height: 1.8;">
+                        <li style="margin-bottom: 8px;"><strong style="color: #ffffff;">Dimanche :</strong><br>Culte : 06h00</li>
+                    </ul>
+                </div>
+
+                <!-- Colonne 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <h5 style="color: #ffffff; font-weight: 800; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px;">
+                        Restez connectés
+                    </h5>
+                    <p style="font-size: 0.85rem; margin-bottom: 15px;">Recevez les actualités et annonces de la paroisse par email.</p>
+                    <form onsubmit="event.preventDefault(); alert('Merci pour votre inscription !');" style="display: flex; gap: 5px;">
+                        <input type="email" placeholder="Votre email..." required style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 4px; padding: 8px 12px; color: #fff; font-size: 0.85rem; width: 100%;">
+                        <button type="submit" style="background: #facc15; border: none; border-radius: 4px; padding: 0 12px; color: #000; font-weight: bold; cursor: pointer;"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+
+            </div>
+
+            <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 25px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; font-size: 0.85rem; text-align: center;">
+                <p style="margin-bottom: 10px;">&copy; 2026 FJKM Ambodimita Betela Firaisana | Site créé par Maholy Ravaka RAVALISOA.  Tous droits réservés.</p>
+                <div style="display: flex; gap: 20px;"> 
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="Bootstrap/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // PROTECTION : Vérifie la session à chaque ouverture
+        (function() {
+            if (!localStorage.getItem('fjkm_logged_in_user')) {
+                window.location.href = 'se_connecter.html';
+            }
+        })();
+
+        // LOGOUT : Supprime la session et redirige
+        function logout() {
+            localStorage.removeItem('fjkm_logged_in_user');
+            sessionStorage.removeItem('fjkm_session_active');
+            window.location.href = 'se_connecter.html';
+        }
+    </script>
+</body>
+</html>

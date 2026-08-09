@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FJKM Ambodimita Betela Firaisana — Tetibola</title>
+    
+    <link href="Bootstrap/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background-color: #fafaf9; 
+            color: #292524;
+            padding-top: 100px; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        .navbar {
+            background-color: #854d0e !important; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); 
+        }
+        .nav-logo { display: flex; flex-direction: column; }
+        .nav-title { font-weight: 800; font-size: calc(11px + 0.4vw); letter-spacing: 0.5px; color: white !important; }
+        .nav-subtitle { font-size: 11px; color: #fef08a; font-style: italic; }
+        
+        .nav-item-custom { 
+            color: #fef08a !important; 
+            padding: 8px 16px; font-size: 13px; font-weight: 600; 
+            border-radius: 6px; transition: all 0.15s; 
+            text-decoration: none;
+            display: inline-block;
+        }
+        .nav-item-custom:hover { color: white !important; background-color: #a16207; }
+        .nav-item-custom.active { background-color: white !important; color: #854d0e !important; }
+
+        .navbar-toggler { border-color: rgba(255, 255, 255, 0.3) !important; }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255, 255, 255, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+        }
+
+        @media (max-width: 1199.98px) {
+            .navbar-collapse {
+                background-color: #854d0e;
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 10px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .nav-item-custom {
+                display: block;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 5px;
+            }
+            body { padding-top: 90px; }
+        }
+
+        .page-header-title { border-left: 4px solid #b45309; padding-left: 12px; }
+        .select-year { border: 2px solid #b45309; border-radius: 6px; padding: 6px 12px; font-size: 15px; font-weight: 700; background-color: white; color: #854d0e; cursor: pointer; outline: none; }
+
+        .custom-card { background: white; border-radius: 12px; border: 1px solid #e7e5e4; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .form-group-label { font-size: 11px; font-weight: 700; color: #57534e; text-transform: uppercase; margin-bottom: 6px; }
+        
+        .table-custom-container { background: white; border-radius: 12px; border: 1px solid #e7e5e4; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        th { background-color: #fafaf9 !important; color: #57534e; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { color: #44403c; vertical-align: middle; font-size: 13px; }
+        
+        .row-total { background-color: #f5f5f4; font-weight: 700; color: #292524; }
+        
+        .badge-sokajy { background: #e7e5e4; padding: 6px 10px; border-radius: 4px; font-weight: 700; color: #b45309; }
+        .th-yellow { background-color: #fef08a !important; color: #713f12 !important; }
+        
+        .btn-fjkm { background-color: #b45309; color: white; font-weight: 700; font-size: 13px; }
+        .btn-fjkm:hover { background-color: #854d0e; color: white; }
+
+        .btn-action-budget { background: none; border: none; font-size: 14px; margin: 0 2px; padding: 2px 6px; cursor: pointer; transition: transform 0.15s; }
+        .btn-action-budget:hover { transform: scale(1.2); }
+        .btn-edit-b { color: #d97706; }
+        .btn-edit-b:hover { color: #b45309; }
+        .btn-delete-b { color: #dc2626; }
+
+        .excel-input {
+            width: 100px;
+            font-family: monospace;
+            font-size: 13px;
+            font-weight: bold;
+            text-align: right;
+            border: 2px solid #d97706;
+            border-radius: 4px;
+            padding: 2px 5px;
+        }
+        .excel-confirm-btn {
+            background-color: #10b981;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 11px;
+            padding: 2px 6px;
+            margin-left: 4px;
+            cursor: pointer;
+        }
+
+        @media print {
+            body { padding-top: 0px !important; background-color: white !important; }
+            .navbar, .custom-card, .btn-print-container, footer { display: none !important; }
+            .table-custom-container { border: none !important; box-shadow: none !important; }
+            th { background-color: #eaeaea !important; color: black !important; }
+        }
+    </style>
+</head>
+<body> 
+
+    <nav class="navbar navbar-expand-xl navbar-dark fixed-top">
+        <div class="container-fluid px-3 px-md-5">
+            <div class="nav-logo">
+                <span class="nav-title">FJKM AMBODIMITA BETELA FIRAISANA</span>
+                <span class="nav-subtitle">"Mahefa be mandrakariva amin'ny asan'ny Tompo — I Kor 15 : 58b"</span>
+            </div>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+    
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <div class="navbar-nav gap-2 text-center mt-3 mt-xl-0">
+                    <a href="accueil.html" class="nav-item-custom">Accueil</a>
+                    <a href="caisse.html" class="nav-item-custom">Caisse</a>
+                    <a href="tetibola.html" class="nav-item-custom active">Prévision budgétaire</a>
+                    <a href="se_connecter.html" class="nav-item-custom">Se connecter</a>
+                    <a href="#" onclick="logout(); return false;" class="nav-item-custom">Se déconnecter</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid px-3 px-md-5 my-4" style="max-width: 1400px; flex-grow: 1;">
+        
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div class="page-header-title">
+                <h2 class="fw-bold h4 m-0 text-dark text-uppercase">TETIBOLA <span id="header-year">2026</span></h2>
+                <p class="text-muted small m-0 mt-1">Suivi et structure analytique basés sur les saisies utilisateurs.</p>
+            </div>
+            
+            <div class="d-flex align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="small fw-bold text-uppercase text-secondary">Tetika:</span>
+                    <select id="select-mois" class="form-select form-select-sm border-warning" onchange="changeMoisCalcul(this.value)">
+                        <option value="1">Janvier (1)</option>
+                        <option value="2">Février (2)</option>
+                        <option value="3">Mars (3)</option>
+                        <option value="4">Avril (4)</option>
+                        <option value="5">Mai (5)</option>
+                        <option value="6" selected>Juin (6)</option>
+                        <option value="7">Juillet (7)</option>
+                        <option value="8">Août (8)</option>
+                        <option value="9">Septembre (9)</option>
+                        <option value="10">Octobre (10)</option>
+                        <option value="11">Novembre (11)</option>
+                        <option value="12">Décembre (12)</option>
+                    </select>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span class="small fw-bold text-uppercase text-secondary">Année :</span>
+                    <select id="select-exercice" class="select-year" onchange="changeExercice(this.value)"></select>
+                </div>
+            </div>
+        </div>
+
+        <div class="custom-card mb-4 border border-primary bg-white">
+            <label class="form-group-label text-primary fw-bold">💻 Partage & Sauvegarde (Multi-PC / Portable)</label>
+            <p class="text-muted small my-1">Utilisez ces boutons pour exporter vos prévisions budgétaires (Tetika) et les importer sur un autre appareil sans rien perdre :</p>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+                <button type="button" class="btn btn-sm btn-primary fw-bold px-3" onclick="exportBudgetToJSON()">💾 Enregistrer / Exporter les Prévisions (JSON)</button>
+                <button type="button" class="btn btn-sm btn-outline-primary fw-bold px-3" onclick="document.getElementById('import-budget-json-file').click()">📥 Importer des Prévisions (JSON)</button>
+                <input type="file" id="import-budget-json-file" accept=".json" style="display: none;" onchange="importBudgetFromJSON(event)">
+            </div>
+        </div>
+
+        <div class="custom-card mb-4">
+            <div class="row g-3 align-items-center">
+                <div class="col-12 col-md-2">
+                    <input type="text" id="search-bar" class="form-control form-control-sm" placeholder="🔍 Rechercher motif ou catégorie..." oninput="generateDynamicBudget()">
+                </div>
+                
+                <div class="col-auto d-none d-md-block">
+                    <div class="border-start" style="height: 30px; border-color: #e7e5e4 !important;"></div>
+                </div>
+                
+                <div class="col-12 col-sm-3 col-md-2">
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="form-group-label m-0">Sokajy&nbsp;:</label>
+                        <select id="select-sokajy" class="form-select form-select-sm" onchange="onSokajySelectionChange()"></select>
+                    </div>
+                </div>
+                
+                <div class="col-12 col-sm-4 col-md-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="form-group-label m-0">Antony&nbsp;:</label>
+                        <select id="select-antony" class="form-select form-select-sm" onchange="onAntonySelectionChange()"></select>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-5 col-md-4">
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="form-group-label m-0 text-nowrap">Montant Tetika&nbsp;:</label>
+                        <input type="number" id="input-tetika2026" class="form-control form-control-sm text-end" placeholder="Montant" min="0">
+                        <button id="btn-submit-budget" class="btn btn-sm btn-fjkm px-3 text-nowrap" onclick="updateTetikaValue()">Mettre à jour</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="h6 fw-bold text-uppercase letter-spacing-05 mb-2" style="color: #b45309;">Mivoaka</div>
+        <div class="table-custom-container mb-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle m-0" style="min-width: 1000px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 120px;" class="text-center">Sokajy</th>
+                            <th>Antony</th>
+                            <th class="text-end" style="width: 220px;" id="th-mivoaka-tetika">Tetika 2026</th>
+                            <th class="text-end" style="width: 160px;" id="th-mivoaka-hatra">Hatra Juin 2026</th>
+                            <th class="text-center" style="width: 80px;">%</th>
+                            <th class="text-end th-yellow" style="width: 160px;" id="th-mivoaka-next-md">Tetika 2027 MD</th>
+                            <th class="text-end th-yellow" style="width: 160px;" id="th-mivoaka-next-mp">Tetika 2027 MPANDRAY</th>
+                            <th class="text-center" style="width: 110px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mivoaka-rows"></tbody>
+                    <tfoot>
+                        <tr class="row-total">
+                            <td colspan="2" class="text-end text-uppercase py-3">Total Mivoaka :</td>
+                            <td class="text-end font-monospace py-3 text-dark" id="sum-sorties-tetika">0 Ar</td>
+                            <td class="text-end font-monospace text-danger py-3" id="sum-sorties-hatra">0 Ar</td>
+                            <td class="text-center font-monospace py-3" style="color: #854d0e;" id="pct-sorties-total">0%</td>
+                            <td class="text-end font-monospace text-dark fw-bold py-3" id="sum-sorties-next-md">-</td>
+                            <td class="text-end font-monospace text-muted py-3" id="sum-sorties-next-mp">-</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="h6 fw-bold text-uppercase letter-spacing-05 mb-2" style="color: #b45309;">Miditra</div>
+        <div class="table-custom-container mb-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle m-0" style="min-width: 1000px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 120px;" class="text-center">Sokajy</th>
+                            <th>Antony</th>
+                            <th class="text-end" style="width: 220px;" id="th-miditra-tetika">Tetika 2026</th>
+                            <th class="text-end" style="width: 160px;" id="th-miditra-hatra">Hatra Juin 2026</th>
+                            <th class="text-center" style="width: 80px;">%</th>
+                            <th class="text-end th-yellow" style="width: 160px;" id="th-miditra-next-md">Tetika 2027 MD</th>
+                            <th class="text-end th-yellow" style="width: 160px;" id="th-miditra-next-mp">Tetika 2027 MPANDRAY</th>
+                            <th class="text-center" style="width: 110px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="miditra-rows"></tbody>
+                    <tfoot>
+                        <tr class="row-total">
+                            <td colspan="2" class="text-end text-uppercase py-3">Total Miditra :</td>
+                            <td class="text-end font-monospace py-3 text-dark" id="sum-entrees-tetika">0 Ar</td>
+                            <td class="text-end font-monospace text-success py-3" id="sum-entrees-hatra">0 Ar</td>
+                            <td class="text-center font-monospace py-3" style="color: #854d0e;" id="pct-entrees-total">0%</td>
+                            <td class="text-end font-monospace text-dark fw-bold py-3" id="sum-entrees-next-md">-</td>
+                            <td class="text-end font-monospace text-muted py-3" id="sum-entrees-next-mp">-</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <div class="table-custom-container mb-4">
+            <table class="table mb-0 align-middle">
+                <tbody>
+                    <tr>
+                        <td id="lbl-balance-final" class="text-end fw-bold text-white text-uppercase py-3 px-3" style="background-color: #854d0e !important; font-size: 13px; letter-spacing: 0.5px;">
+                            SOLDE EFFECTIF EN CAISSE :
+                        </td>
+                        <td id="final-balance-hatra" class="text-end font-monospace fw-bold py-3 px-3 text-white" style="background-color: #854d0e !important; font-size: 13px; width: 250px;">
+                            0 Ar
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3 btn-print-container mb-5">
+            <button class="btn btn-lg btn-success px-5 fw-bold" onclick="window.print()">🖨️ Exporter / Imprimer en PDF</button>
+            <button class="btn btn-lg btn-danger px-4 fw-bold" onclick="clearAllBudget()">⚠️ Supprimer toutes les saisies</button>
+        </div>
+
+        <footer class="mt-auto py-3 text-center text-muted small bg-light border-top border-light opacity-50">
+            &copy; 2026 FJKM Ambodimita Betela Firaisana | Site créé par Maholy Ravaka RAVALISOA
+        </footer>
+    </main>
+    <script src="Bootstrap/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function() {
+            if (!localStorage.getItem('fjkm_logged_in_user')) {
+                window.location.href = 'se_connecter.html';
+            }
+        })();
+
+        function logout() {
+            localStorage.removeItem('fjkm_logged_in_user');
+            sessionStorage.removeItem('fjkm_session_active');
+            window.location.href = 'se_connecter.html';
+        }
+
+        let globalSokajyAntonyMap = {};
+        let currentExerciceYear = 2026;
+        let nombreMoisCalcul = 6;
+        let isSyncingDropdowns = false; 
+
+        const listeMoisNom = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+
+        function getUnifiedMappings() {
+            let mapData = JSON.parse(localStorage.getItem('fjkm_custom_mappings')) || {};
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('fjkm_transactions_') || key === 'fjkm_transactions') {
+                    let txList = JSON.parse(localStorage.getItem(key)) || [];
+                    txList.forEach(tx => {
+                        if (tx.sokajy && tx.antony && !tx.antony.includes("REPORT")) {
+                            mapData[tx.sokajy.toString().trim()] = tx.antony.trim();
+                        }
+                    });
+                }
+            }
+            return mapData;
+        }
+
+        function initExerciceSelect() {
+            const selectElement = document.getElementById('select-exercice');
+            selectElement.innerHTML = "";
+            
+            if (localStorage.getItem('fjkm_current_year')) {
+                currentExerciceYear = parseInt(localStorage.getItem('fjkm_current_year'));
+            } else {
+                localStorage.setItem('fjkm_current_year', currentExerciceYear);
+            }
+
+            for (let year = 2000; year <= 2100; year++) {
+                let opt = document.createElement('option');
+                opt.value = year;
+                opt.textContent = year;
+                if (year === currentExerciceYear) opt.selected = true;
+                selectElement.appendChild(opt);
+            }
+            
+            const selMois = document.getElementById('select-mois');
+            if(selMois) selMois.value = nombreMoisCalcul;
+
+            updateTableHeaders();
+        }
+
+        function updateTableHeaders() {
+            const txtMois = listeMoisNom[nombreMoisCalcul - 1];
+            document.getElementById('header-year').textContent = currentExerciceYear;
+            
+            const nextYear = currentExerciceYear + 1;
+            
+            document.getElementById('th-mivoaka-tetika').textContent = `TETIKA ${currentExerciceYear}`;
+            document.getElementById('th-mivoaka-hatra').textContent = `HATRA ${txtMois} ${currentExerciceYear}`;
+            document.getElementById('th-mivoaka-next-md').textContent = `TETIKA ${nextYear} MD`;
+            document.getElementById('th-mivoaka-next-mp').textContent = `TETIKA ${nextYear} MPANDRAY`;
+            
+            document.getElementById('th-miditra-tetika').textContent = `TETIKA ${currentExerciceYear}`;
+            document.getElementById('th-miditra-hatra').textContent = `HATRA ${txtMois} ${currentExerciceYear}`;
+            document.getElementById('th-miditra-next-md').textContent = `TETIKA ${nextYear} MD`;
+            document.getElementById('th-miditra-next-mp').textContent = `TETIKA ${nextYear} MPANDRAY`;
+            
+            document.getElementById('lbl-balance-final').textContent = `SOLDE EFFECTIF EN CAISSE (HATRA ${txtMois} ${currentExerciceYear}) :`;
+        }
+
+        function changeExercice(year) {
+            currentExerciceYear = parseInt(year);
+            localStorage.setItem('fjkm_current_year', currentExerciceYear);
+            updateTableHeaders();
+            generateDynamicBudget();
+        }
+
+        function changeMoisCalcul(m) {
+            nombreMoisCalcul = parseInt(m);
+            updateTableHeaders();
+            generateDynamicBudget();
+        }
+
+        function onSokajySelectionChange() {
+            if (isSyncingDropdowns) return;
+            isSyncingDropdowns = true;
+
+            const code = document.getElementById('select-sokajy').value;
+            const targetAntony = globalSokajyAntonyMap[code] || "";
+            
+            document.getElementById('select-antony').value = targetAntony;
+
+            const tetikaStorage = JSON.parse(localStorage.getItem(`fjkm_tetika_${currentExerciceYear}`)) || {};
+            document.getElementById('input-tetika2026').value = tetikaStorage[code] || "";
+
+            isSyncingDropdowns = false;
+        }
+
+        function onAntonySelectionChange() {
+            if (isSyncingDropdowns) return;
+            isSyncingDropdowns = true;
+
+            const antony = document.getElementById('select-antony').value;
+            const selectSokajy = document.getElementById('select-sokajy');
+            
+            for (let opt of selectSokajy.options) {
+                if (globalSokajyAntonyMap[opt.value] === antony) {
+                    selectSokajy.value = opt.value;
+                    break;
+                }
+            }
+
+            const code = selectSokajy.value;
+            const tetikaStorage = JSON.parse(localStorage.getItem(`fjkm_tetika_${currentExerciceYear}`)) || {};
+            document.getElementById('input-tetika2026').value = tetikaStorage[code] || "";
+
+            isSyncingDropdowns = false;
+        }
+
+        function updateTetikaValue() {
+            const selectSokajy = document.getElementById('select-sokajy').value;
+            const inputMontant = Number(document.getElementById('input-tetika2026').value) || 0;
+
+            if (!selectSokajy) return alert("Sélectionnez un code valide.");
+
+            let tetikaStorage = JSON.parse(localStorage.getItem(`fjkm_tetika_${currentExerciceYear}`)) || {};
+            tetikaStorage[selectSokajy] = inputMontant;
+            localStorage.setItem(`fjkm_tetika_${currentExerciceYear}`, JSON.stringify(tetikaStorage));
+            generateDynamicBudget(); 
+        }
+
+        function enableInlineEditing(code, currentVal) {
+            const containerCell = document.getElementById(`inline-container-${code}`);
+            if (!containerCell) return;
+
+            containerCell.innerHTML = `
+                <div class="d-flex align-items-center justify-content-end">
+                    <input type="number" id="inline-input-${code}" class="excel-input" value="${currentVal}" min="0" onkeydown="if(event.key === 'Enter') saveInlineValue('${code}')">
+                    <button class="excel-confirm-btn" onclick="saveInlineValue('${code}')">✓</button>
+                </div>
+            `;
+            document.getElementById(`inline-input-${code}`).focus();
+            document.getElementById(`inline-input-${code}`).select();
+        }
+
+        function saveInlineValue(code) {
+            const inputVal = Number(document.getElementById(`inline-input-${code}`).value) || 0;
+            let tetikaStorage = JSON.parse(localStorage.getItem(`fjkm_tetika_${currentExerciceYear}`)) || {};
+            tetikaStorage[code] = inputVal;
+            localStorage.setItem(`fjkm_tetika_${currentExerciceYear}`, JSON.stringify(tetikaStorage));
+            generateDynamicBudget();
+        }
+
+        function deleteBudgetLine(code) {
+            if(confirm("Supprimer la prévision pour " + code + " ?")) {
+                let tetikaStorage = JSON.parse(localStorage.getItem(`fjkm_tetika_${currentExerciceYear}`)) || {};
+                delete tetikaStorage[code];
+                localStorage.setItem(`fjkm_tetika_${currentExerciceYear}`, JSON.stringify(tetikaStorage));
+                generateDynamicBudget();
+            }
+        }
+
+        function generateDynamicBudget() {
+            const transactions = JSON.parse(localStorage.getItem(`fjkm_transactions_${currentExerciceYear}`)) || [];
+            const tetikaStorage = JSON.parse(localStorage.getItem(`fjkm_tetika_${currentExerciceYear}`)) || {};
+            
+            const nextYear = currentExerciceYear + 1;
+            let nextYearTetikaStorage = JSON.parse(localStorage.getItem(`fjkm_tetika_${nextYear}`)) || {};
+            let hasNextYearChanges = false;
+
+            const mivoakaTbody = document.getElementById('mivoaka-rows');
+            const miditraTbody = document.getElementById('miditra-rows');
+            const selectSokajy = document.getElementById('select-sokajy');
+            const selectAntony = document.getElementById('select-antony');
+            const searchPattern = document.getElementById('search-bar').value.trim().toLowerCase();
+            
+            mivoakaTbody.innerHTML = "";
+            miditraTbody.innerHTML = "";
+
+            globalSokajyAntonyMap = getUnifiedMappings();
+
+            let mivoakaMap = {};
+            let miditraMap = {};
+            let allCodes = new Set(Object.keys(tetikaStorage));
+
+            transactions.forEach(tx => {
+                if(tx.sokajy) {
+                    let code = tx.sokajy.toString().trim();
+                    if(code !== "" && code !== "-" && !code.toLowerCase().includes("report") && !(tx.antony && tx.antony.toLowerCase().includes("report"))) {
+                        allCodes.add(code);
+                        if (tx.antony) globalSokajyAntonyMap[code] = tx.antony;
+                    }
+                }
+            });
+
+            allCodes.forEach(code => {
+                if (code.toLowerCase().includes("report")) {
+                    allCodes.delete(code);
+                } else if(!globalSokajyAntonyMap[code]) {
+                    globalSokajyAntonyMap[code] = "Catégorie " + code;
+                }
+            });
+
+            const previousSokajyValue = selectSokajy.value;
+
+            selectSokajy.innerHTML = "";
+            selectAntony.innerHTML = "";
+            Array.from(allCodes).sort().forEach(code => {
+                let optS = document.createElement('option');
+                optS.value = code; optS.textContent = code;
+                selectSokajy.appendChild(optS);
+
+                let optA = document.createElement('option');
+                optA.value = globalSokajyAntonyMap[code]; optA.textContent = globalSokajyAntonyMap[code];
+                selectAntony.appendChild(optA);
+            });
+
+            if (previousSokajyValue && allCodes.has(previousSokajyValue)) {
+                selectSokajy.value = previousSokajyValue;
+            }
+
+            allCodes.forEach(code => {
+                const budgetYear = Number(tetikaStorage[code]) || 0;
+                let sumHatra = 0;
+
+                transactions.forEach(tx => {
+                    if(tx.sokajy && tx.sokajy.toString().trim() === code) {
+                        let ent = Number(tx.entree) || 0;
+                        let sor = Number(tx.sortie) || 0;
+                        sumHatra += (sor > 0 ? sor : ent);
+                    }
+                });
+
+                let computedMD = 0;
+                if (nombreMoisCalcul > 0 && sumHatra > 0) {
+                    computedMD = Math.round((sumHatra / nombreMoisCalcul) * 12);
+                }
+
+                if (computedMD > 0) {
+                    nextYearTetikaStorage[code] = computedMD;
+                    hasNextYearChanges = true;
+                }
+
+                let isSortie = code.startsWith('6');
+                let targetMap = isSortie ? mivoakaMap : miditraMap;
+
+                targetMap[code] = {
+                    sokajy: code,
+                    antony: globalSokajyAntonyMap[code],
+                    tetikaYear: budgetYear,
+                    hatraYear: sumHatra,
+                    nextMD: computedMD
+                };
+            }); 
+
+            if (hasNextYearChanges) {
+                localStorage.setItem(`fjkm_tetika_${nextYear}`, JSON.stringify(nextYearTetikaStorage));
+            }
+
+            const sortFn = (a, b) => a.sokajy.localeCompare(b.sokajy, undefined, {numeric: true});
+            let mivoakaList = Object.values(mivoakaMap).sort(sortFn);
+            let miditraList = Object.values(miditraMap).sort(sortFn);
+
+            if (searchPattern !== "") {
+                mivoakaList = mivoakaList.filter(item => item.antony.toLowerCase().includes(searchPattern) || item.sokajy.toLowerCase().includes(searchPattern));
+                miditraList = miditraList.filter(item => item.antony.toLowerCase().includes(searchPattern) || item.sokajy.toLowerCase().includes(searchPattern));
+            }
+
+            const formatMontant = (val) => val > 0 ? Math.round(val).toLocaleString() + " Ar" : "-";
+
+            let tSortiesTetika = 0, tSortiesHatra = 0, tSortiesNextMD = 0;
+            let tEntreesTetika = 0, tEntreesHatra = 0, tEntreesNextMD = 0;
+
+            mivoakaList.forEach(item => {
+                tSortiesTetika += item.tetikaYear;
+                tSortiesHatra += item.hatraYear;
+                tSortiesNextMD += item.nextMD;
+                let pct = item.tetikaYear > 0 ? Math.round((item.hatraYear / item.tetikaYear) * 100) : 0;
+
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="text-center"><span class="badge-sokajy">${item.sokajy}</span></td>
+                    <td class="fw-semibold text-dark">${item.antony}</td>
+                    <td class="text-end font-monospace text-secondary" id="inline-container-${item.sokajy}" style="cursor: pointer;" onclick="enableInlineEditing('${item.sokajy}', ${item.tetikaYear})">
+                        ${formatMontant(item.tetikaYear)}
+                    </td>
+                    <td class="text-end font-monospace text-danger fw-bold">${formatMontant(item.hatraYear)}</td>
+                    <td class="text-center font-monospace fw-bold" style="color: #854d0e;">${pct > 0 ? pct + '%' : '-'}</td>
+                    <td class="text-end font-monospace text-dark fw-bold">${formatMontant(item.nextMD)}</td>
+                    <td class="text-end font-monospace text-muted">-</td>
+                    <td class="text-center">
+                        <button class="btn-action-budget btn-edit-b" onclick="enableInlineEditing('${item.sokajy}', ${item.tetikaYear})" title="Modifier Directement">✏️</button>
+                        <button class="btn-action-budget btn-delete-b" onclick="deleteBudgetLine('${item.sokajy}')" title="Supprimer">✕</button>
+                    </td>
+                `;
+                mivoakaTbody.appendChild(tr);
+            });
+
+            miditraList.forEach(item => {
+                tEntreesTetika += item.tetikaYear;
+                tEntreesHatra += item.hatraYear;
+                tEntreesNextMD += item.nextMD;
+                let pct = item.tetikaYear > 0 ? Math.round((item.hatraYear / item.tetikaYear) * 100) : 0;
+
+                let tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="text-center"><span class="badge-sokajy">${item.sokajy}</span></td>
+                    <td class="fw-semibold text-dark">${item.antony}</td>
+                    <td class="text-end font-monospace text-secondary" id="inline-container-${item.sokajy}" style="cursor: pointer;" onclick="enableInlineEditing('${item.sokajy}', ${item.tetikaYear})">
+                        ${formatMontant(item.tetikaYear)}
+                    </td>
+                    <td class="text-end font-monospace text-success fw-bold">${formatMontant(item.hatraYear)}</td>
+                    <td class="text-center font-monospace fw-bold" style="color: #854d0e;">${pct > 0 ? pct + '%' : '-'}</td>
+                    <td class="text-end font-monospace text-dark fw-bold">${formatMontant(item.nextMD)}</td>
+                    <td class="text-end font-monospace text-muted">-</td>
+                    <td class="text-center">
+                        <button class="btn-action-budget btn-edit-b" onclick="enableInlineEditing('${item.sokajy}', ${item.tetikaYear})" title="Modifier Directement">✏️</button>
+                        <button class="btn-action-budget btn-delete-b" onclick="deleteBudgetLine('${item.sokajy}')" title="Supprimer">✕</button>
+                    </td>
+                `;
+                miditraTbody.appendChild(tr);
+            });
+
+            document.getElementById('sum-sorties-tetika').textContent = formatMontant(tSortiesTetika);
+            document.getElementById('sum-sorties-hatra').textContent = formatMontant(tSortiesHatra);
+            document.getElementById('sum-sorties-next-md').textContent = formatMontant(tSortiesNextMD);
+            document.getElementById('pct-sorties-total').textContent = tSortiesTetika > 0 ? Math.round((tSortiesHatra / tSortiesTetika) * 100) + "%" : "-";
+
+            document.getElementById('sum-entrees-tetika').textContent = formatMontant(tEntreesTetika);
+            document.getElementById('sum-entrees-hatra').textContent = formatMontant(tEntreesHatra);
+            document.getElementById('sum-entrees-next-md').textContent = formatMontant(tEntreesNextMD);
+            document.getElementById('pct-entrees-total').textContent = tEntreesTetika > 0 ? Math.round((tEntreesHatra / tEntreesTetika) * 100) + "%" : "-";
+
+            let soldeHatra = tEntreesHatra - tSortiesHatra;
+            document.getElementById('final-balance-hatra').textContent = soldeHatra.toLocaleString() + " Ar";
+            
+            if (selectSokajy.value) {
+                isSyncingDropdowns = true;
+                document.getElementById('select-antony').value = globalSokajyAntonyMap[selectSokajy.value] || "";
+                document.getElementById('input-tetika2026').value = tetikaStorage[selectSokajy.value] || "";
+                isSyncingDropdowns = false;
+            }
+        }
+
+        function clearAllBudget() {
+            if (confirm("Voulez-vous vraiment effacer TOUTES les prévisions budgétaires (Tetika) saisies pour l'année " + currentExerciceYear + " ?")) {
+                localStorage.removeItem(`fjkm_tetika_${currentExerciceYear}`);
+                alert("Prévisions budgétaires effacées.");
+                generateDynamicBudget();
+            }
+        }
+
+        function exportBudgetToJSON() {
+            const budgetData = {
+                exercise: currentExerciceYear,
+                budgets: {}
+            };
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('fjkm_tetika_')) {
+                    budgetData.budgets[key] = localStorage.getItem(key);
+                }
+            }
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(budgetData, null, 2));
+            const dlAnchor = document.createElement('a');
+            dlAnchor.setAttribute("href", dataStr);
+            dlAnchor.setAttribute("download", `fjkm_previsions_budget_${currentExerciceYear}.json`);
+            document.body.appendChild(dlAnchor);
+            dlAnchor.click();
+            dlAnchor.remove();
+        }
+
+        function importBudgetFromJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed.budgets) {
+                        for (const key in parsed.budgets) {
+                            localStorage.setItem(key, parsed.budgets[key]);
+                        }
+                        alert("Prévisions budgétaires (JSON) importées avec succès !");
+                        generateDynamicBudget();
+                    } else {
+                        alert("Structure du fichier JSON invalide.");
+                    }
+                } catch(err) {
+                    alert("Erreur de décodage du fichier JSON.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        window.onload = function() {
+            initExerciceSelect();
+            generateDynamicBudget();
+        };
+    </script>
+</body>
+</html>

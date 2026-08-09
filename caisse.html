@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FJKM Ambodimita Betela Firaisana — Caisse</title>
+    
+    <link href="Bootstrap/bootstrap-5.0.2-dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; 
+            background-color: #fafaf9; 
+            color: #292524;
+            padding-top: 100px; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        .navbar {
+            background-color: #854d0e !important; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); 
+        }
+        .nav-logo { display: flex; flex-direction: column; }
+        .nav-title { font-weight: 800; font-size: calc(11px + 0.4vw); letter-spacing: 0.5px; color: white !important; }
+        .nav-subtitle { font-size: 11px; color: #fef08a; font-style: italic; }
+        
+        .nav-item-custom { 
+            color: #fef08a !important; 
+            padding: 8px 16px; font-size: 13px; font-weight: 600; 
+            border-radius: 6px; transition: all 0.15s; 
+            text-decoration: none;
+            display: inline-block;
+        }
+        .nav-item-custom:hover { color: white !important; background-color: #a16207; }
+        .nav-item-custom.active { background-color: white !important; color: #854d0e !important; }
+
+        .navbar-toggler { border-color: rgba(255, 255, 255, 0.3) !important; }
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(255, 255, 255, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") !important;
+        }
+
+        @media (max-width: 1199.98px) {
+            .navbar-collapse {
+                background-color: #854d0e;
+                padding: 15px;
+                border-radius: 8px;
+                margin-top: 10px;
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .nav-item-custom {
+                display: block;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 5px;
+            }
+            body { padding-top: 90px; }
+        }
+
+        .page-header-title { border-left: 4px solid #b45309; padding-left: 12px; }
+        .select-year { border: 2px solid #b45309; border-radius: 6px; padding: 6px 12px; font-size: 15px; font-weight: 700; background-color: white; color: #854d0e; cursor: pointer; outline: none; }
+
+        .custom-card { background: white; border-radius: 12px; border: 1px solid #e7e5e4; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .form-group-label { font-size: 11px; font-weight: 700; color: #57534e; text-transform: uppercase; margin-bottom: 6px; }
+        
+        .table-custom-container { background: white; border-radius: 12px; border: 1px solid #e7e5e4; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        th { background-color: #fafaf9 !important; color: #57534e; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { color: #44403c; vertical-align: middle; font-size: 13px; }
+        
+        .row-total { background-color: #f5f5f4; font-weight: 700; color: #292524; }
+        .row-balance { background-color: #854d0e !important; color: white !important; font-weight: 800; font-size: 14px; }
+        
+        .btn-action { background: none; border: none; cursor: pointer; font-size: 14px; margin: 0 4px; transition: transform 0.15s; }
+        .btn-action:hover { transform: scale(1.2); }
+        .btn-edit { color: #d97706; }
+        .btn-delete { color: #a8a29e; }
+        .btn-delete:hover { color: #dc2626; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-xl navbar-dark fixed-top">
+        <div class="container-fluid px-3 px-md-5">
+            <div class="nav-logo">
+                <span class="nav-title">FJKM AMBODIMITA BETELA FIRAISANA</span>
+                <span class="nav-subtitle">"Mahefa be mandrakariva amin'ny asan'ny Tompo — I Kor 15 : 58b"</span>
+            </div>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <div class="navbar-nav gap-2 text-center mt-3 mt-xl-0">
+                    <a href="accueil.html" class="nav-item-custom">Accueil</a>
+                    <a href="caisse.html" class="nav-item-custom active">Caisse</a>
+                    <a href="tetibola.html" class="nav-item-custom">Prévision budgétaire</a>
+                    <a href="se_connecter.html" class="nav-item-custom">Se connecter</a>
+                    <a href="#" onclick="logout(); return false;" class="nav-item-custom">Se déconnecter</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container-fluid px-3 px-md-5 my-4" style="max-width: 1400px; flex-grow: 1;">
+        
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div class="page-header-title">
+                <h2 id="page-main-title" class="fw-bold h4 m-0 text-dark text-uppercase">CAISSE 2026</h2>
+                <p class="text-muted small m-0 mt-1">Ajoutez, modifiez ou supprimez vos lignes d'écritures de caisse en toute liberté.</p>
+            </div>
+            
+            <div class="d-flex align-items-center gap-2">
+                <span class="small fw-bold text-uppercase text-secondary">Année :</span>
+                <select id="select-caisse-year" class="select-year" onchange="changeCaisseYear()"></select>
+            </div>
+        </div>
+
+        <div class="custom-card mb-4 border border-primary bg-white">
+            <label class="form-group-label text-primary fw-bold">💻 Partage & Sauvegarde (Multi-PC / Portable)</label>
+            <p class="text-muted small my-1">Utilisez ces boutons pour exporter vos données dans un fichier et les importer sur un autre appareil sans rien perdre :</p>
+            <div class="d-flex flex-wrap gap-2 mt-2">
+                <button type="button" class="btn btn-sm btn-primary fw-bold px-3" onclick="exportCaisseToJSON()">💾 Enregistrer / Exporter la Base (JSON)</button>
+                <button type="button" class="btn btn-sm btn-outline-primary fw-bold px-3" onclick="document.getElementById('import-json-file').click()">📥 Importer une Base (JSON)</button>
+                <input type="file" id="import-json-file" accept=".json" style="display: none;" onchange="importCaisseFromJSON(event)">
+            </div>
+        </div>
+
+        <!-- Section Ajout de Catégorie & Motif -->
+        <div class="custom-card mb-4 border border-success bg-light">
+            <label class="form-group-label text-success fw-bold">➕ Ajouter un nouveau Sokajy et Motif</label>
+            <div class="row g-2 align-items-end mt-1">
+                <div class="col-12 col-sm-4">
+                    <label class="form-group-label text-muted">Nouveau Sokajy</label>
+                    <input type="text" id="new-custom-sokajy" class="form-control form-control-sm" placeholder="Ex: 61, 70...">
+                </div>
+                <div class="col-12 col-sm-6">
+                    <label class="form-group-label text-muted">Nouveau Motif (Antony)</label>
+                    <input type="text" id="new-custom-antony" class="form-control form-control-sm" placeholder="Ex: Rakitra, Concierge...">
+                </div>
+                <div class="col-12 col-sm-2">
+                    <button type="button" class="btn btn-sm btn-success w-100 fw-bold" onclick="addNewMappingOption()">+ Enregistrer</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="custom-card mb-4" id="form-container">
+            <form id="form-transaction" onsubmit="handleFormSubmit(event)">
+                <input type="hidden" id="edit-index" value="-1">
+                
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6 col-md-2">
+                        <label class="form-group-label">Date</label>
+                        <input type="date" id="in-date" class="form-control form-control-sm" required>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-2">
+                        <label class="form-group-label">Catégorie (Sokajy)</label>
+                        <select id="in-sokajy" class="form-select form-select-sm" onchange="onFormSokajyChange()" required>
+                            <option value="">Sélectionner Sokajy</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <label class="form-group-label">Motif (Catégorie / Antony)</label>
+                        <select id="in-antony" class="form-select form-select-sm" onchange="onFormAntonyChange()" required>
+                            <option value="">Sélectionner Motif</option>
+                        </select>
+                    </div>
+                    
+                    <div class="col-12 col-sm-6 col-md-2">
+                        <label class="form-group-label">Entrée d'argent</label>
+                        <input type="number" id="in-entree" class="form-control form-control-sm text-end" min="0" value="0" step="any" onfocus="this.select()">
+                    </div>
+                    
+                    <div class="col-12 col-sm-6 col-md-2">
+                        <label class="form-group-label">Sortie d'argent</label>
+                        <input type="number" id="in-sortie" class="form-control form-control-sm text-end" min="0" value="0" step="any" onfocus="this.select()">
+                    </div>
+                </div>
+                
+                <div class="d-flex justify-content-end gap-2 mt-3">
+                    <button type="button" id="btn-cancel-edit" class="btn btn-sm btn-secondary" style="display: none;" onclick="cancelEdit()">Annuler</button>
+                    <button type="submit" id="btn-submit" class="btn btn-sm btn-success px-4">✓ Ajouter à la caisse</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-3">
+            <div class="w-100" style="max-width: 300px;">
+                <input type="text" id="search-bar" class="form-control form-control-sm" placeholder="🔍 Rechercher ..." oninput="renderCaisseTable()">
+            </div>
+            <div class="small text-muted" id="row-count"></div>
+        </div>
+
+        <div class="table-custom-container mb-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle m-0" style="min-width: 950px;">
+                    <thead>
+                        <tr>
+                            <th style="width: 130px;" class="text-center">Date</th>
+                            <th style="width: 160px;" class="text-center">Catégorie (Sokajy)</th>
+                            <th>Motif (Antony)</th>
+                            <th class="text-end" style="width: 160px;">Entrée (Vola miditra)</th>
+                            <th class="text-end" style="width: 160px;">Sortie (Vola mivoaka)</th>
+                            <th class="text-end" style="width: 180px;">Solde (Vola sisa tavela)</th>
+                            <th class="text-center" style="width: 110px;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="caisse-rows"></tbody>
+                    <tfoot>
+                        <tr class="row-total">
+                            <td colspan="3" class="text-end fw-bold">TOTAL ENTRÉES (MIDITRA) :</td>
+                            <td class="text-end text-success font-monospace fw-bold" id="sum-entrees">0 Ar</td>
+                            <td colspan="3" class="bg-light"></td>
+                        </tr>
+                        <tr class="row-total">
+                            <td colspan="3" class="text-end fw-bold">TOTAL SORTIES (MIVOAKA) :</td>
+                            <td></td>
+                            <td class="text-end text-danger font-monospace fw-bold" id="sum-sorties">0 Ar</td>
+                            <td colspan="2" class="bg-light"></td>
+                        </tr>
+                        <tr class="row-balance">
+                            <td colspan="5" class="text-end fw-bold text-white text-uppercase py-3" style="background-color: #854d0e !important;">Solde final en caisse :</td>
+                            <td class="text-end font-monospace fw-bold py-3 px-3 text-white" id="final-balance" colspan="2" style="background-color: #854d0e !important;">0 Ar</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+        
+        <div class="d-flex justify-content-start mb-4">
+            <button class="btn btn-sm btn-danger fw-bold px-3" onclick="clearAllData()">⚠️ Réinitialiser toutes les données</button>
+        </div>
+
+        <footer class="mt-auto py-3 text-center text-muted small bg-light border-top border-light opacity-50">
+            &copy; 2026 FJKM Ambodimita Betela Firaisana | Site créé par Maholy Ravaka RAVALISOA
+        </footer>
+    </main>
+
+    <script src="Bootstrap/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        (function() {
+            if (!localStorage.getItem('fjkm_logged_in_user')) {
+                window.location.href = 'se_connecter.html';
+            }
+        })();
+
+        function logout() {
+            localStorage.removeItem('fjkm_logged_in_user');
+            sessionStorage.removeItem('fjkm_session_active');
+            window.location.href = 'se_connecter.html';
+        }
+
+        const MONTANT_REPORT_INITIAL_2026 = 1520820; 
+        let currentYear = 2026;
+        let transactions = [];
+
+        window.onload = function() {
+            if (localStorage.getItem('fjkm_current_year')) {
+                currentYear = parseInt(localStorage.getItem('fjkm_current_year'));
+            } else {
+                localStorage.setItem('fjkm_current_year', currentYear);
+            }
+            setDefaultDateInput();
+            buildYearDropdown();
+            loadYearData(currentYear);
+        };
+
+        function setDefaultDateInput() {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            document.getElementById('in-date').value = `${yyyy}-${mm}-${dd}`;
+        }
+
+        function buildYearDropdown() {
+            const selectYear = document.getElementById('select-caisse-year');
+            selectYear.innerHTML = "";
+            for (let yr = 2000; yr <= 2100; yr++) {
+                let opt = document.createElement('option');
+                opt.value = yr;
+                opt.textContent = yr;
+                if (yr === currentYear) opt.selected = true;
+                selectYear.appendChild(opt);
+            }
+        }
+
+        function updatePageHeader() {
+            document.getElementById('page-main-title').textContent = `CAISSE ${currentYear}`;
+        }
+
+        function calculateYearFinalBalance(year) {
+            if (year === 2025) return MONTANT_REPORT_INITIAL_2026;
+            
+            let txList = JSON.parse(localStorage.getItem(`fjkm_transactions_${year}`));
+            if (!txList || txList.length === 0) {
+                if (year < 2025) return 0;
+                return calculateYearFinalBalance(year - 1);
+            }
+            
+            let bal = 0;
+            txList.forEach(tx => {
+                bal = bal + (Number(tx.entree) || 0) - (Number(tx.sortie) || 0);
+            });
+            return bal;
+        }
+
+        function loadYearData(year) {
+            currentYear = year;
+            localStorage.setItem('fjkm_current_year', year);
+            updatePageHeader();
+
+            let yearData = JSON.parse(localStorage.getItem(`fjkm_transactions_${year}`));
+            const expectedBalance = calculateYearFinalBalance(year - 1);
+
+            let reportDate = `${year}-01-01`;
+            if(year === 2026) reportDate = "15/01/2026";
+            else reportDate = `01/01/${year}`;
+            
+            let reportAntony = year === 2026 ? `REPORT 31/12/25` : `REPORT 31/12/${String(year-1).substring(2)}`;
+
+            if (!yearData || yearData.length === 0) {
+                yearData = [
+                    { 
+                        date: reportDate, 
+                        sokajy: "", 
+                        antony: reportAntony, 
+                        entree: expectedBalance, 
+                        sortie: 0 
+                    }
+                ];
+                localStorage.setItem(`fjkm_transactions_${year}`, JSON.stringify(yearData));
+            } else {
+                if (yearData[0] && yearData[0].antony.includes("REPORT")) {
+                    yearData[0].entree = expectedBalance;
+                } else {
+                    yearData.unshift({
+                        date: reportDate,
+                        sokajy: "",
+                        antony: reportAntony,
+                        entree: expectedBalance,
+                        sortie: 0
+                    });
+                }
+                localStorage.setItem(`fjkm_transactions_${year}`, JSON.stringify(yearData));
+            }
+
+            transactions = yearData;
+            localStorage.setItem('fjkm_transactions', JSON.stringify(transactions));
+            populateAllSuggestions();
+            renderCaisseTable();
+        }
+
+        function changeCaisseYear() {
+            const selectedYr = parseInt(document.getElementById('select-caisse-year').value);
+            cancelEdit();
+            loadYearData(selectedYr);
+        }
+
+        function saveData() {
+            localStorage.setItem(`fjkm_transactions_${currentYear}`, JSON.stringify(transactions));
+            localStorage.setItem('fjkm_transactions', JSON.stringify(transactions));
+            populateAllSuggestions();
+        }
+
+        function getAllCustomMappings() {
+            let customMap = JSON.parse(localStorage.getItem('fjkm_custom_mappings')) || {};
+            return customMap;
+        }
+
+        function saveCustomMappings(mapData) {
+            localStorage.setItem('fjkm_custom_mappings', JSON.stringify(mapData));
+        }
+
+        function addNewMappingOption() {
+            const sok = document.getElementById('new-custom-sokajy').value.trim();
+            const ant = document.getElementById('new-custom-antony').value.trim();
+
+            if (!sok || !ant) {
+                alert("Veuillez remplir à la fois le nouveau Sokajy et le nouveau Motif.");
+                return;
+            }
+
+            let mappings = getAllCustomMappings();
+            mappings[sok] = ant;
+            saveCustomMappings(mappings);
+
+            document.getElementById('new-custom-sokajy').value = "";
+            document.getElementById('new-custom-antony').value = "";
+
+            populateAllSuggestions();
+            document.getElementById('in-sokajy').value = sok;
+            document.getElementById('in-antony').value = ant;
+
+            alert("Sokajy et Motif ajoutés avec succès ! Ils sont maintenant disponibles dans la liste déroulante.");
+        }
+
+        function getAllHistoricalMappings() {
+            let mapData = getAllCustomMappings();
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('fjkm_transactions_') || key === 'fjkm_transactions') {
+                    let txList = JSON.parse(localStorage.getItem(key)) || [];
+                    txList.forEach(tx => {
+                        if (tx.sokajy && tx.antony && !tx.antony.includes("REPORT")) {
+                            mapData[tx.sokajy.toString().trim()] = tx.antony.trim();
+                        }
+                    });
+                }
+            }
+
+            transactions.forEach(tx => {
+                if (tx.sokajy && tx.antony && !tx.antony.includes("REPORT")) {
+                    mapData[tx.sokajy.toString().trim()] = tx.antony.trim();
+                }
+            });
+
+            return mapData;
+        }
+
+        function populateAllSuggestions() {
+            const mappings = getAllHistoricalMappings();
+            
+            const selSokajy = document.getElementById('in-sokajy');
+            const selAntony = document.getElementById('in-antony');
+            
+            const currentSelectedSok = selSokajy ? selSokajy.value : "";
+            const currentSelectedAnt = selAntony ? selAntony.value : "";
+
+            if (selSokajy) selSokajy.innerHTML = '<option value="">Sélectionner Sokajy</option>';
+            if (selAntony) selAntony.innerHTML = '<option value="">Sélectionner Motif</option>';
+
+            let sokajysSet = new Set();
+            let antonysSet = new Set();
+
+            for (let sok in mappings) {
+                sokajysSet.add(sok);
+                antonysSet.add(mappings[sok]);
+            }
+
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('fjkm_transactions_') || key === 'fjkm_transactions') {
+                    let txList = JSON.parse(localStorage.getItem(key)) || [];
+                    txList.forEach(tx => {
+                        if (tx.sokajy) sokajysSet.add(tx.sokajy.toString().trim());
+                        if (tx.antony && !tx.antony.includes("REPORT")) antonysSet.add(tx.antony.trim());
+                    });
+                }
+            }
+
+            transactions.forEach(tx => {
+                if (tx.sokajy) sokajysSet.add(tx.sokajy.toString().trim());
+                if (tx.antony && !tx.antony.includes("REPORT")) antonysSet.add(tx.antony.trim());
+            });
+
+            if (selSokajy) {
+                Array.from(sokajysSet).sort().forEach(sok => {
+                    let opt = document.createElement('option');
+                    opt.value = sok;
+                    opt.textContent = sok;
+                    if (sok === currentSelectedSok) opt.selected = true;
+                    selSokajy.appendChild(opt);
+                });
+            }
+
+            if (selAntony) {
+                Array.from(antonysSet).sort().forEach(ant => {
+                    let opt = document.createElement('option');
+                    opt.value = ant;
+                    opt.textContent = ant;
+                    if (ant === currentSelectedAnt) opt.selected = true;
+                    selAntony.appendChild(opt);
+                });
+            }
+        }
+
+        function onFormSokajyChange() {
+            const sokVal = document.getElementById('in-sokajy').value;
+            const mappings = getAllHistoricalMappings();
+            if (sokVal && mappings[sokVal]) {
+                document.getElementById('in-antony').value = mappings[sokVal];
+            } else if (!sokVal) {
+                document.getElementById('in-antony').value = "";
+            }
+        }
+
+        function onFormAntonyChange() {
+            const catVal = document.getElementById('in-antony').value;
+            const mappings = getAllHistoricalMappings();
+            let foundSok = "";
+            for (let sok in mappings) {
+                if (mappings[sok] === catVal) {
+                    foundSok = sok;
+                    break;
+                }
+            }
+            document.getElementById('in-sokajy').value = foundSok;
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const editIndex = parseInt(document.getElementById('edit-index').value);
+            const rawDate = document.getElementById('in-date').value; 
+            const parts = rawDate.split('-');
+            const formattedDate = `${parts[2]}/${parts[1]}/${parts[0]}`;
+
+            const sokajy = document.getElementById('in-sokajy').value.trim();
+            const antony = document.getElementById('in-antony').value.trim();
+            const entree = parseFloat(document.getElementById('in-entree').value) || 0;
+            const sortie = parseFloat(document.getElementById('in-sortie').value) || 0;
+
+            if (editIndex === -1) {
+                transactions.push({
+                    date: formattedDate,
+                    sokajy: sokajy,
+                    antony: antony,
+                    entree: entree,
+                    sortie: sortie
+                });
+            } else {
+                transactions[editIndex].date = formattedDate;
+                transactions[editIndex].sokajy = sokajy;
+                transactions[editIndex].antony = antony;
+                transactions[editIndex].entree = entree;
+                transactions[editIndex].sortie = sortie;
+                
+                document.getElementById('edit-index').value = "-1";
+                document.getElementById('btn-submit').textContent = "✓ Ajouter à la caisse";
+                document.getElementById('btn-submit').className = "btn btn-sm btn-success px-4";
+                document.getElementById('btn-cancel-edit').style.display = "none";
+            }
+
+            saveData();
+            document.getElementById('form-transaction').reset();
+            setDefaultDateInput();
+            renderCaisseTable();
+        }
+
+        function editTransaction(index) {
+            const tx = transactions[index];
+            const tbody = document.getElementById('caisse-rows');
+            
+            let targetRow = null;
+            for (let row of tbody.children) {
+                if (parseInt(row.getAttribute('data-index')) === index) {
+                    targetRow = row;
+                    break;
+                }
+            }
+            if (!targetRow) return;
+            
+            let dateVal = "";
+            const dateParts = tx.date.split('/');
+            if(dateParts.length === 3) {
+                dateVal = `${dateParts[2]}-${dateParts[1]}-${dateParts[0]}`;
+            }
+
+            let sokajyDisplayVal = tx.antony.includes("REPORT") ? "Report" : tx.sokajy;
+
+            targetRow.innerHTML = `
+                <td class="text-center"><input type="date" id="inline-date-${index}" class="form-control form-control-sm text-center" value="${dateVal}"></td>
+                <td class="text-center"><input type="text" id="inline-sokajy-${index}" class="form-control form-control-sm text-center" value="${sokajyDisplayVal}"></td>
+                <td><input type="text" id="inline-antony-${index}" class="form-control form-control-sm" value="${tx.antony}"></td>
+                <td class="text-end"><input type="number" id="inline-entree-${index}" class="form-control form-control-sm text-end" value="${tx.entree}" min="0" step="any"></td>
+                <td class="text-end"><input type="number" id="inline-sortie-${index}" class="form-control form-control-sm text-end" value="${tx.sortie}" min="0" step="any"></td>
+                <td class="text-end font-monospace fw-bold text-muted">-</td>
+                <td class="text-center">
+                    <button onclick="saveInlineEdit(${index})" class="btn btn-sm btn-success py-0 px-1" title="Enregistrer">💾</button>
+                    <button onclick="renderCaisseTable()" class="btn btn-sm btn-secondary py-0 px-1" title="Annuler">✖</button>
+                </td>
+            `;
+        }
+
+        function saveInlineEdit(index) {
+            const rawDate = document.getElementById(`inline-date-${index}`).value;
+            const parts = rawDate.split('-');
+            const formattedDate = parts.length === 3 ? `${parts[2]}/${parts[1]}/${parts[0]}` : transactions[index].date;
+
+            const sokajy = document.getElementById(`inline-sokajy-${index}`).value.trim();
+            const antony = document.getElementById(`inline-antony-${index}`).value.trim();
+            const entree = parseFloat(document.getElementById(`inline-entree-${index}`).value) || 0;
+            const sortie = parseFloat(document.getElementById(`inline-sortie-${index}`).value) || 0;
+
+            transactions[index].date = formattedDate;
+            transactions[index].sokajy = sokajy.toLowerCase() === "report" ? "" : sokajy;
+            transactions[index].antony = antony;
+            transactions[index].entree = entree;
+            transactions[index].sortie = sortie;
+
+            saveData();
+            renderCaisseTable();
+        }
+
+        function cancelEdit() {
+            document.getElementById('edit-index').value = "-1";
+            document.getElementById('form-transaction').reset();
+            setDefaultDateInput();
+            document.getElementById('btn-submit').textContent = "✓ Ajouter à la caisse";
+            document.getElementById('btn-submit').className = "btn btn-sm btn-success px-4";
+            document.getElementById('btn-cancel-edit').style.display = "none";
+        }
+
+        function removeTransaction(index) {
+            if (index === 0 && transactions[0].antony.includes("REPORT")) {
+                return alert("Le report initial de l'année ne peut pas être supprimé mais peut être modifié.");
+            }
+            if (confirm("Voulez-vous vraiment supprimer définitivement cette opération ?")) {
+                transactions.splice(index, 1);
+                saveData();
+                cancelEdit();
+                renderCaisseTable();
+            }
+        }
+
+        function renderCaisseTable() {
+            const tbody = document.getElementById('caisse-rows');
+            const searchPattern = document.getElementById('search-bar').value.trim().toLowerCase();
+            tbody.innerHTML = ""; 
+
+            let runningSolde = 0;  
+            let totalEntrees = 0;  
+            let totalSorties = 0;  
+            let visibleCount = 0;  
+
+            transactions.forEach((tx, index) => {
+                const isReport = index === 0 && tx.antony.includes("REPORT");
+                runningSolde = runningSolde + (Number(tx.entree) || 0) - (Number(tx.sortie) || 0);
+
+                const matchesSearch = searchPattern === "" || 
+                    tx.antony.toLowerCase().includes(searchPattern) || 
+                    (tx.sokajy && tx.sokajy.toString().toLowerCase().includes(searchPattern));
+
+                if (matchesSearch) {
+                    visibleCount++;
+                    if (!isReport) totalEntrees += (Number(tx.entree) || 0);
+                    totalSorties += (Number(tx.sortie) || 0);
+
+                    const sokajyCellContent = isReport ? `<span class="badge bg-secondary px-2 py-1">Report</span>` : (tx.sokajy !== "" ? `<span class="badge bg-secondary px-2 py-1">${tx.sokajy}</span>` : `-`);
+
+                    let tr = document.createElement('tr');
+                    tr.setAttribute('data-index', index);
+                    tr.innerHTML = `
+                        <td class="font-monospace text-center text-secondary">${tx.date}</td>
+                        <td class="fw-bold text-center">${sokajyCellContent}</td>
+                        <td class="fw-semibold">${tx.antony}</td>
+                        <td class="text-end text-success font-monospace">${tx.entree > 0 || isReport ? tx.entree.toLocaleString() + ' Ar' : '-'}</td>
+                        <td class="text-end text-danger font-monospace">${tx.sortie > 0 ? tx.sortie.toLocaleString() + ' Ar' : '-'}</td>
+                        <td class="text-end font-monospace fw-bold ${runningSolde >= 0 ? 'text-dark' : 'text-danger'}">${runningSolde.toLocaleString()} Ar</td>
+                        <td class="text-center">
+                            <button onclick="editTransaction(${index})" class="btn-action btn-edit" title="Modifier cette ligne">✏️</button>
+                            <button onclick="removeTransaction(${index})" class="btn-action btn-delete" title="Supprimer cette ligne">✕</button>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+            });
+
+            document.getElementById('sum-entrees').textContent = totalEntrees.toLocaleString() + " Ar";
+            document.getElementById('sum-sorties').textContent = totalSorties.toLocaleString() + " Ar";
+            
+            const finalBalanceCell = document.getElementById('final-balance');
+            finalBalanceCell.parentElement.innerHTML = `
+                <td colspan="5" class="text-end fw-bold text-white text-uppercase py-3" style="background-color: #854d0e !important;">Solde final en caisse :</td>
+                <td class="text-end font-monospace fw-bold py-3 px-3 text-white" id="final-balance" colspan="2" style="background-color: #854d0e !important;">${runningSolde.toLocaleString()} Ar</td>
+            `;
+            
+            document.getElementById('row-count').textContent = `Total : ${visibleCount} écritures enregistrées`;
+        }
+
+        function clearAllData() {
+            if (confirm("🚨 ATTENTION : Voulez-vous vraiment TOUT supprimer (transactions, budgets de toutes les années) ? Cette action est irréversible.")) {
+                localStorage.clear();
+                alert("Toutes les données ont été réinitialisées.");
+                location.reload();
+            }
+        }
+
+        function exportCaisseToJSON() {
+            const dataToExport = {
+                users: JSON.parse(localStorage.getItem('fjkm_users')) || [],
+                currentYear: localStorage.getItem('fjkm_current_year') || "2026",
+                transactions: {}
+            };
+
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('fjkm_transactions_') || key === 'fjkm_transactions' || key.startsWith('fjkm_custom_mappings')) {
+                    dataToExport.transactions[key] = localStorage.getItem(key);
+                }
+            }
+
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(dataToExport, null, 2));
+            const downloadAnchor = document.createElement('a');
+            downloadAnchor.setAttribute("href", dataStr);
+            downloadAnchor.setAttribute("download", `fjkm_caisse_backup_${currentYear}.json`);
+            document.body.appendChild(downloadAnchor);
+            downloadAnchor.click();
+            downloadAnchor.remove();
+        }
+
+        function importCaisseFromJSON(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedData = JSON.parse(e.target.result);
+                    
+                    if (importedData.users && Array.isArray(importedData.users)) {
+                        localStorage.setItem('fjkm_users', JSON.stringify(importedData.users));
+                    }
+                    if (importedData.currentYear) {
+                        localStorage.setItem('fjkm_current_year', importedData.currentYear);
+                        currentYear = parseInt(importedData.currentYear);
+                    }
+                    if (importedData.transactions) {
+                        for (const key in importedData.transactions) {
+                            localStorage.setItem(key, importedData.transactions[key]);
+                        }
+                    }
+                    
+                    alert("Base de données importée et configurée avec succès !");
+                    location.reload();
+                } catch(err) {
+                    alert("Erreur lors de la lecture du fichier JSON. Assurez-vous que c'est un fichier d'export valide.");
+                }
+            };
+            reader.readAsText(file);
+        }
+    </script>
+</body>
+</html>
